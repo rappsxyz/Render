@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>List Payment — Rappsxyz</title>
+<style>
+:root{--bg:#090909;--panel:#121212;--panel2:#181818;--line:#292929;--text:#f7f7f7;--muted:#929292;--red:#ef3038;--red2:#a91620;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#321014 0%,transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(100% - 34px,760px);margin:auto;padding:30px 0 46px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:42px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.5px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#ff454d,#9e1019);display:grid;place-items:center;box-shadow:0 7px 25px #ef303833;font-weight:950}.status{font-size:11px;color:#d5d5d5;border:1px solid #333;border-radius:99px;padding:8px 11px;display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;background:#e93a43;border-radius:50%;box-shadow:0 0 10px #e93a43}
+.hero{margin-bottom:30px}.eyebrow{font-size:11px;letter-spacing:2.2px;color:#ef555c;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(36px,8vw,60px);line-height:.98;letter-spacing:-3px;margin:12px 0 13px;font-weight:900}.hero h1 span{color:var(--red)}.hero p{color:var(--muted);font-size:14px;line-height:1.7;max-width:510px;margin:0}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:30px 0 13px}.section-head h2{font-size:16px;margin:0;letter-spacing:-.3px}.section-head small{color:var(--muted);font-size:11px}
+.payment-list{display:grid;gap:10px}.pay-card{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,#171717,#111);border:1px solid var(--line);border-radius:17px;padding:14px;transition:transform .22s,border-color .22s,background .22s}.pay-card:hover{transform:translateY(-2px);border-color:#573034;background:#191516}.pay-logo{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;font-size:13px;font-weight:950;letter-spacing:-.5px;color:white}.qris{background:#f4f4f4;color:#171717}.dana{background:#1479df}.gopay{background:#00a9e8}.ovo{background:#4b248e}.shopee{background:#ee4d2d}.pay-info{min-width:0;flex:1}.pay-info strong{display:block;font-size:14px;margin-bottom:4px}.pay-info small{display:block;color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pay-action{border:1px solid #383838;background:#202020;color:#eee;padding:9px 12px;border-radius:10px;font-size:11px;font-weight:750;cursor:pointer;transition:.2s}.pay-action:hover{background:var(--red);border-color:var(--red)}
+.qris-feature{display:grid;grid-template-columns:1fr 150px;gap:16px;align-items:center;background:linear-gradient(135deg,#241012,#151313 68%);border:1px solid #512529;border-radius:20px;padding:19px;margin-top:12px}.qris-feature h3{font-size:16px;margin:0 0 7px}.qris-feature p{font-size:11px;color:#b9aeb0;line-height:1.6;margin:0}.qr-placeholder{aspect-ratio:1;background:#f3f3f3;color:#333;border-radius:13px;display:grid;place-items:center;text-align:center;padding:10px;font-size:10px;font-weight:800;letter-spacing:.5px}.qr-placeholder span{display:block;font-size:8px;font-weight:500;margin-top:5px;color:#666}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.contact{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:16px;transition:.2s}.contact:hover{border-color:#593034;transform:translateY(-2px)}.contact-icon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:15px;font-weight:900}.wa{background:#123b28;color:#5ce69a}.tg{background:#12364a;color:#62c8ff}.contact strong{display:block;font-size:12px}.contact small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.note{border:1px solid #2a2a2a;border-radius:15px;padding:14px 15px;margin-top:22px;color:#999;font-size:11px;line-height:1.65;background:#101010}.note b{color:#eee}.footer{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:34px;padding-top:17px;border-top:1px solid #242424;color:#777;font-size:10px}.footer strong{color:#ddd;letter-spacing:1px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f3f3f3;color:#111;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:750;box-shadow:0 10px 40px #0008;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:520px){.wrap{width:min(100% - 28px,760px);padding-top:22px}.top{margin-bottom:35px}.hero h1{letter-spacing:-2px}.qris-feature{grid-template-columns:1fr 112px;padding:15px;gap:10px}.contact-grid{grid-template-columns:1fr}.pay-card{gap:11px;padding:12px}.pay-logo{width:42px;height:42px;flex-basis:42px}.pay-action{padding:8px 10px}.footer{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div class="brand"><div class="brand-mark">R</div><span id="brandName">RAPPSXYZ</span></div><div class="status"><i class="dot"></i> PAYMENT CENTER</div></header>
+<section class="hero"><div class="eyebrow">Official payment page</div><h1>LIST <span>PAYMENT.</span></h1><p>Silakan pilih metode pembayaran yang tersedia. Pastikan detail tujuan sudah benar sebelum melakukan transaksi.</p></section>
+<div class="section-head"><h2>Metode Pembayaran</h2><small>5 metode tersedia</small></div>
+<section class="payment-list" id="paymentList"></section>
+<section class="qris-feature"><div><h3>Bayar lebih praktis dengan QRIS</h3><p>Scan kode QRIS menggunakan aplikasi pembayaran yang mendukung. Pastikan nama penerima sesuai sebelum konfirmasi.</p></div><div class="qr-placeholder" id="qrArea">QRIS BELUM DIATUR<span>Atur gambar QRIS nanti</span></div></section>
+<div class="section-head"><h2>Kontak Resmi</h2><small>Butuh bantuan?</small></div>
+<section class="contact-grid" id="contactList"></section>
+<div class="note"><b>Perhatian:</b> Pembayaran hanya melalui informasi yang tercantum di halaman ini. Jangan kirim bukti pembayaran atau data pribadi ke kontak yang tidak dikenal. Jika ragu, konfirmasi melalui kontak resmi.</div>
+<footer class="footer"><strong id="footerBrand">RAPPSXYZ</strong><span>© <span id="year"></span> · Official Payment Information</span></footer>
+</main><div class="toast" id="toast">Disalin</div>
+<script>
+// ==========================================
+// PENGATURAN WEBSITE — UBAH DATA DI BAGIAN INI
+// ==========================================
+const CONFIG = {
+  brand: "RAPPSXYZ",
+  payments: [
+    { name:"QRIS", detail:"Scan kode QR untuk membayar", logo:"QRIS", style:"qris", value:"", type:"qris" },
+    { name:"DANA", detail:"Nomor DANA belum diatur", logo:"D", style:"dana", value:"", type:"copy" },
+    { name:"GoPay", detail:"Nomor GoPay belum diatur", logo:"Go", style:"gopay", value:"", type:"copy" },
+    { name:"OVO", detail:"Nomor OVO belum diatur", logo:"OVO", style:"ovo", value:"", type:"copy" },
+    { name:"ShopeePay", detail:"Nomor ShopeePay belum diatur", logo:"S", style:"shopee", value:"", type:"copy" }
+  ],
+  qrisImage: "", // Isi URL gambar QRIS jika sudah ada.
+  contacts: [
+    { name:"WhatsApp Resmi", detail:"Nomor WhatsApp belum diatur", label:"WA", style:"wa", url:"" },
+    { name:"Telegram Resmi", detail:"Username Telegram belum diatur", label:"TG", style:"tg", url:"" }
+  ]
+};
+// ==========================================
+
+const paymentList=document.getElementById("paymentList");
+const toast=document.getElementById("toast");
+let toastTimer;
+function notify(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),1900)}
+function copyValue(value){if(!value){notify("Detail pembayaran belum diatur");return}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(()=>notify("Berhasil disalin")).catch(()=>notify("Gagal menyalin"))}else{const el=document.createElement("textarea");el.value=value;document.body.appendChild(el);el.select();try{document.execCommand("copy");notify("Berhasil disalin")}catch(e){notify("Gagal menyalin")}el.remove()}}
+CONFIG.payments.forEach(item=>{const card=document.createElement("article");card.className="pay-card";const logo=document.createElement("div");logo.className="pay-logo "+item.style;logo.textContent=item.logo;const info=document.createElement("div");info.className="pay-info";const title=document.createElement("strong");title.textContent=item.name;const detail=document.createElement("small");detail.textContent=item.value||item.detail;info.append(title,detail);const btn=document.createElement("button");btn.className="pay-action";btn.textContent=item.type==="qris"?"Lihat QRIS":"Salin";btn.addEventListener("click",()=>item.type==="qris"?document.getElementById("qrArea").scrollIntoView({behavior:"smooth",block:"center"}):copyValue(item.value));card.append(logo,info,btn);paymentList.append(card)});
+if(CONFIG.qrisImage){const area=document.getElementById("qrArea");area.textContent="";const img=document.createElement("img");img.src=CONFIG.qrisImage;img.alt="Kode QRIS";img.style.cssText="width:100%;height:100%;object-fit:contain;border-radius:10px";area.append(img)}
+CONFIG.contacts.forEach(item=>{const a=document.createElement("a");a.className="contact";a.href=item.url||"#";if(item.url){a.target="_blank";a.rel="noopener noreferrer"}else a.addEventListener("click",e=>{e.preventDefault();notify("Kontak belum diatur")});const icon=document.createElement("div");icon.className="contact-icon "+item.style;icon.textContent=item.label;const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=item.name;const small=document.createElement("small");small.textContent=item.detail;info.append(strong,small);a.append(icon,info);document.getElementById("contactList").append(a)});
+document.getElementById("brandName").textContent=CONFIG.brand;document.getElementById("footerBrand").textContent=CONFIG.brand;document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body></html>
